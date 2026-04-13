@@ -1,0 +1,625 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Meeting Scheduler API</title>
+    <style type="text/css">
+      body {
+	font-family: Trebuchet MS, sans-serif;
+	font-size: 15px;
+	color: #444;
+	margin-right: 24px;
+}
+
+h1	{
+	font-size: 25px;
+}
+h2	{
+	font-size: 20px;
+}
+h3	{
+	font-size: 16px;
+	font-weight: bold;
+}
+hr	{
+	height: 1px;
+	border: 0;
+	color: #ddd;
+	background-color: #ddd;
+}
+
+.app-desc {
+  clear: both;
+  margin-left: 20px;
+}
+.param-name {
+  width: 100%;
+}
+.license-info {
+  margin-left: 20px;
+}
+
+.license-url {
+  margin-left: 20px;
+}
+
+.model {
+  margin: 0 0 0px 20px;
+}
+
+.method {
+  margin-left: 20px;
+}
+
+.method-notes	{
+	margin: 10px 0 20px 0;
+	font-size: 90%;
+	color: #555;
+}
+
+pre {
+  padding: 10px;
+  margin-bottom: 2px;
+}
+
+.http-method {
+ text-transform: uppercase;
+}
+
+pre.get {
+  background-color: #0f6ab4;
+}
+
+pre.post {
+  background-color: #10a54a;
+}
+
+pre.put {
+  background-color: #c5862b;
+}
+
+pre.delete {
+  background-color: #a41e22;
+}
+
+.huge	{
+	color: #fff;
+}
+
+pre.example {
+  background-color: #f3f3f3;
+  padding: 10px;
+  border: 1px solid #ddd;
+}
+
+code {
+  white-space: pre;
+}
+
+.nickname {
+  font-weight: bold;
+}
+
+.method-path {
+  font-size: 1.5em;
+  background-color: #0f6ab4;
+}
+
+.up {
+  float:right;
+}
+
+.parameter {
+  width: 500px;
+}
+
+.param {
+  width: 500px;
+  padding: 10px 0 0 20px;
+  font-weight: bold;
+}
+
+.param-desc {
+  width: 700px;
+  padding: 0 0 0 20px;
+  color: #777;
+}
+
+.param-type {
+  font-style: italic;
+}
+
+.param-enum-header {
+width: 700px;
+padding: 0 0 0 60px;
+color: #777;
+font-weight: bold;
+}
+
+.param-enum {
+width: 700px;
+padding: 0 0 0 80px;
+color: #777;
+font-style: italic;
+}
+
+.field-label {
+  padding: 0;
+  margin: 0;
+  clear: both;
+}
+
+.field-items	{
+	padding: 0 0 15px 0;
+	margin-bottom: 15px;
+}
+
+.return-type {
+  clear: both;
+  padding-bottom: 10px;
+}
+
+.param-header {
+  font-weight: bold;
+}
+
+.method-tags {
+  text-align: right;
+}
+
+.method-tag {
+  background: none repeat scroll 0% 0% #24A600;
+  border-radius: 3px;
+  padding: 2px 10px;
+  margin: 2px;
+  color: #FFF;
+  display: inline-block;
+  text-decoration: none;
+}
+
+    </style>
+  </head>
+  <body>
+  <h1>Meeting Scheduler API</h1>
+    <div class="app-desc">A simple REST API for a meeting scheduling application (Doodle-like),
+allowing users to create meeting polls and vote on time slots.</div>
+    <div class="app-desc">More information: <a href="https://openapi-generator.tech">https://openapi-generator.tech</a></div>
+    <div class="app-desc">Contact Info: <a href="team@openapitools.org">team@openapitools.org</a></div>
+    <div class="app-desc">Version: 1.0.0</div>
+    <div class="app-desc">BasePath:</div>
+    <div class="license-info">All rights reserved</div>
+    <div class="license-url">http://apache.org/licenses/LICENSE-2.0.html</div>
+  <h2>Access</h2>
+
+  <h2><a name="__Methods">Methods</a></h2>
+  [ Jump to <a href="#__Models">Models</a> ]
+
+  <h3>Table of Contents </h3>
+  <div class="method-summary"></div>
+  <h4><a href="#Default">Default</a></h4>
+  <ul>
+  <li><a href="#addTimeSlot"><code><span class="http-method">post</span> /meetings/{meetingId}/slots</code></a></li>
+  <li><a href="#removeAllTimeSlots"><code><span class="http-method">delete</span> /meetings/{meetingId}/slots</code></a></li>
+  </ul>
+  <h4><a href="#Meetings">Meetings</a></h4>
+  <ul>
+  <li><a href="#createMeeting"><code><span class="http-method">post</span> /meetings</code></a></li>
+  <li><a href="#listMeetings"><code><span class="http-method">get</span> /meetings</code></a></li>
+  </ul>
+  <h4><a href="#Votes">Votes</a></h4>
+  <ul>
+  <li><a href="#getMeetingVoteSummary"><code><span class="http-method">get</span> /meetings/{meetingId}/summary</code></a></li>
+  <li><a href="#submitVote"><code><span class="http-method">post</span> /meetings/{meetingId}/votes</code></a></li>
+  </ul>
+
+  <h1><a name="Default">Default</a></h1>
+  <div class="method"><a name="addTimeSlot"/>
+    <div class="method-path">
+    <a class="up" href="#__Methods">Up</a>
+    <pre class="post"><code class="huge"><span class="http-method">post</span> /meetings/{meetingId}/slots</code></pre></div>
+    <div class="method-summary">Add a time slot to a meeting (<span class="nickname">addTimeSlot</span>)</div>
+    <div class="method-notes"></div>
+
+    <h3 class="field-label">Path parameters</h3>
+    <div class="field-items">
+      <div class="param">meetingId (required)</div>
+
+      <div class="param-desc"><span class="param-type">Path Parameter</span> &mdash;  default: null </div>
+    </div>  <!-- field-items -->
+
+    <h3 class="field-label">Consumes</h3>
+    This API call consumes the following media types via the <span class="header">Content-Type</span> request header:
+    <ul>
+      <li><code>application/json</code></li>
+    </ul>
+
+    <h3 class="field-label">Request body</h3>
+    <div class="field-items">
+      <div class="param">TimeSlotCreate <a href="#TimeSlotCreate">TimeSlotCreate</a> (required)</div>
+
+      <div class="param-desc"><span class="param-type">Body Parameter</span> &mdash;  </div>
+
+    </div>  <!-- field-items -->
+
+
+
+
+    <h3 class="field-label">Return type</h3>
+    <div class="return-type">
+      <a href="#TimeSlot">TimeSlot</a>
+      
+    </div>
+
+    <!--Todo: process Response Object and its headers, schema, examples -->
+
+    <h3 class="field-label">Example data</h3>
+    <div class="example-data-content-type">Content-Type: application/json</div>
+    <pre class="example"><code>{
+  "startTime" : "2025-01-10T10:00:00Z",
+  "id" : "slot1",
+  "endTime" : "2025-01-10T11:00:00Z"
+}</code></pre>
+
+    <h3 class="field-label">Produces</h3>
+    This API call produces the following media types according to the <span class="header">Accept</span> request header;
+    the media type will be conveyed by the <span class="header">Content-Type</span> response header.
+    <ul>
+      <li><code>application/json</code></li>
+    </ul>
+
+    <h3 class="field-label">Responses</h3>
+    <h4 class="field-label">201</h4>
+    Time slot added
+        <a href="#TimeSlot">TimeSlot</a>
+  </div> <!-- method -->
+  <hr/>
+  <div class="method"><a name="removeAllTimeSlots"/>
+    <div class="method-path">
+    <a class="up" href="#__Methods">Up</a>
+    <pre class="delete"><code class="huge"><span class="http-method">delete</span> /meetings/{meetingId}/slots</code></pre></div>
+    <div class="method-summary">Remove all time slots from a meeting (<span class="nickname">removeAllTimeSlots</span>)</div>
+    <div class="method-notes"></div>
+
+    <h3 class="field-label">Path parameters</h3>
+    <div class="field-items">
+      <div class="param">meetingId (required)</div>
+
+      <div class="param-desc"><span class="param-type">Path Parameter</span> &mdash;  default: null </div>
+    </div>  <!-- field-items -->
+
+
+
+
+
+
+
+    <!--Todo: process Response Object and its headers, schema, examples -->
+
+
+
+    <h3 class="field-label">Responses</h3>
+    <h4 class="field-label">204</h4>
+    Time slots removed
+        <a href="#"></a>
+  </div> <!-- method -->
+  <hr/>
+  <h1><a name="Meetings">Meetings</a></h1>
+  <div class="method"><a name="createMeeting"/>
+    <div class="method-path">
+    <a class="up" href="#__Methods">Up</a>
+    <pre class="post"><code class="huge"><span class="http-method">post</span> /meetings</code></pre></div>
+    <div class="method-summary">Create a new meeting (<span class="nickname">createMeeting</span>)</div>
+    <div class="method-notes"></div>
+
+
+    <h3 class="field-label">Consumes</h3>
+    This API call consumes the following media types via the <span class="header">Content-Type</span> request header:
+    <ul>
+      <li><code>application/json</code></li>
+    </ul>
+
+    <h3 class="field-label">Request body</h3>
+    <div class="field-items">
+      <div class="param">MeetingCreate <a href="#MeetingCreate">MeetingCreate</a> (required)</div>
+
+      <div class="param-desc"><span class="param-type">Body Parameter</span> &mdash;  </div>
+
+    </div>  <!-- field-items -->
+
+
+
+
+    <h3 class="field-label">Return type</h3>
+    <div class="return-type">
+      <a href="#Meeting">Meeting</a>
+      
+    </div>
+
+    <!--Todo: process Response Object and its headers, schema, examples -->
+
+    <h3 class="field-label">Example data</h3>
+    <div class="example-data-content-type">Content-Type: application/json</div>
+    <pre class="example"><code>{
+  "slots" : [ {
+    "startTime" : "2025-01-10T10:00:00Z",
+    "id" : "slot1",
+    "endTime" : "2025-01-10T11:00:00Z"
+  }, {
+    "startTime" : "2025-01-10T10:00:00Z",
+    "id" : "slot1",
+    "endTime" : "2025-01-10T11:00:00Z"
+  } ],
+  "id" : "abc123",
+  "title" : "Project Discussion"
+}</code></pre>
+
+    <h3 class="field-label">Produces</h3>
+    This API call produces the following media types according to the <span class="header">Accept</span> request header;
+    the media type will be conveyed by the <span class="header">Content-Type</span> response header.
+    <ul>
+      <li><code>application/json</code></li>
+    </ul>
+
+    <h3 class="field-label">Responses</h3>
+    <h4 class="field-label">201</h4>
+    Meeting created
+        <a href="#Meeting">Meeting</a>
+  </div> <!-- method -->
+  <hr/>
+  <div class="method"><a name="listMeetings"/>
+    <div class="method-path">
+    <a class="up" href="#__Methods">Up</a>
+    <pre class="get"><code class="huge"><span class="http-method">get</span> /meetings</code></pre></div>
+    <div class="method-summary">List all meetings (<span class="nickname">listMeetings</span>)</div>
+    <div class="method-notes">Returns all existing meetings with their details and available time slots.</div>
+
+
+
+
+
+
+
+    <h3 class="field-label">Return type</h3>
+    <div class="return-type">
+      array[<a href="#Meeting">Meeting</a>]
+      
+    </div>
+
+    <!--Todo: process Response Object and its headers, schema, examples -->
+
+    <h3 class="field-label">Example data</h3>
+    <div class="example-data-content-type">Content-Type: application/json</div>
+    <pre class="example"><code>[ {
+  "slots" : [ {
+    "startTime" : "2025-01-10T10:00:00Z",
+    "id" : "slot1",
+    "endTime" : "2025-01-10T11:00:00Z"
+  }, {
+    "startTime" : "2025-01-10T10:00:00Z",
+    "id" : "slot1",
+    "endTime" : "2025-01-10T11:00:00Z"
+  } ],
+  "id" : "abc123",
+  "title" : "Project Discussion"
+}, {
+  "slots" : [ {
+    "startTime" : "2025-01-10T10:00:00Z",
+    "id" : "slot1",
+    "endTime" : "2025-01-10T11:00:00Z"
+  }, {
+    "startTime" : "2025-01-10T10:00:00Z",
+    "id" : "slot1",
+    "endTime" : "2025-01-10T11:00:00Z"
+  } ],
+  "id" : "abc123",
+  "title" : "Project Discussion"
+} ]</code></pre>
+
+    <h3 class="field-label">Produces</h3>
+    This API call produces the following media types according to the <span class="header">Accept</span> request header;
+    the media type will be conveyed by the <span class="header">Content-Type</span> response header.
+    <ul>
+      <li><code>application/json</code></li>
+    </ul>
+
+    <h3 class="field-label">Responses</h3>
+    <h4 class="field-label">200</h4>
+    A list of meetings
+        
+  </div> <!-- method -->
+  <hr/>
+  <h1><a name="Votes">Votes</a></h1>
+  <div class="method"><a name="getMeetingVoteSummary"/>
+    <div class="method-path">
+    <a class="up" href="#__Methods">Up</a>
+    <pre class="get"><code class="huge"><span class="http-method">get</span> /meetings/{meetingId}/summary</code></pre></div>
+    <div class="method-summary">Get vote summary for a meeting (<span class="nickname">getMeetingVoteSummary</span>)</div>
+    <div class="method-notes"></div>
+
+    <h3 class="field-label">Path parameters</h3>
+    <div class="field-items">
+      <div class="param">meetingId (required)</div>
+
+      <div class="param-desc"><span class="param-type">Path Parameter</span> &mdash;  default: null </div>
+    </div>  <!-- field-items -->
+
+
+
+
+
+
+    <h3 class="field-label">Return type</h3>
+    <div class="return-type">
+      <a href="#MeetingVoteSummary">MeetingVoteSummary</a>
+      
+    </div>
+
+    <!--Todo: process Response Object and its headers, schema, examples -->
+
+    <h3 class="field-label">Example data</h3>
+    <div class="example-data-content-type">Content-Type: application/json</div>
+    <pre class="example"><code>{
+  "maybe" : 0,
+  "true" : 3,
+  "false" : 1,
+  "slotId" : "slot1"
+}</code></pre>
+
+    <h3 class="field-label">Produces</h3>
+    This API call produces the following media types according to the <span class="header">Accept</span> request header;
+    the media type will be conveyed by the <span class="header">Content-Type</span> response header.
+    <ul>
+      <li><code>application/json</code></li>
+    </ul>
+
+    <h3 class="field-label">Responses</h3>
+    <h4 class="field-label">200</h4>
+    Vote summary for the meeting
+        <a href="#MeetingVoteSummary">MeetingVoteSummary</a>
+  </div> <!-- method -->
+  <hr/>
+  <div class="method"><a name="submitVote"/>
+    <div class="method-path">
+    <a class="up" href="#__Methods">Up</a>
+    <pre class="post"><code class="huge"><span class="http-method">post</span> /meetings/{meetingId}/votes</code></pre></div>
+    <div class="method-summary">Submit availability for a meeting's time slots (<span class="nickname">submitVote</span>)</div>
+    <div class="method-notes"></div>
+
+    <h3 class="field-label">Path parameters</h3>
+    <div class="field-items">
+      <div class="param">meetingId (required)</div>
+
+      <div class="param-desc"><span class="param-type">Path Parameter</span> &mdash;  default: null </div>
+    </div>  <!-- field-items -->
+
+    <h3 class="field-label">Consumes</h3>
+    This API call consumes the following media types via the <span class="header">Content-Type</span> request header:
+    <ul>
+      <li><code>application/json</code></li>
+    </ul>
+
+    <h3 class="field-label">Request body</h3>
+    <div class="field-items">
+      <div class="param">VoteCreate <a href="#VoteCreate">VoteCreate</a> (required)</div>
+
+      <div class="param-desc"><span class="param-type">Body Parameter</span> &mdash;  </div>
+
+    </div>  <!-- field-items -->
+
+
+
+
+    <h3 class="field-label">Return type</h3>
+    <div class="return-type">
+      array[<a href="#Vote">Vote</a>]
+      
+    </div>
+
+    <!--Todo: process Response Object and its headers, schema, examples -->
+
+    <h3 class="field-label">Example data</h3>
+    <div class="example-data-content-type">Content-Type: application/json</div>
+    <pre class="example"><code>[ {
+  "slotId" : "slot1",
+  "availability" : "true",
+  "user" : "Alice"
+}, {
+  "slotId" : "slot1",
+  "availability" : "true",
+  "user" : "Alice"
+} ]</code></pre>
+
+    <h3 class="field-label">Produces</h3>
+    This API call produces the following media types according to the <span class="header">Accept</span> request header;
+    the media type will be conveyed by the <span class="header">Content-Type</span> response header.
+    <ul>
+      <li><code>application/json</code></li>
+    </ul>
+
+    <h3 class="field-label">Responses</h3>
+    <h4 class="field-label">201</h4>
+    Votes submitted successfully
+        
+  </div> <!-- method -->
+  <hr/>
+
+  <h2><a name="__Models">Models</a></h2>
+  [ Jump to <a href="#__Methods">Methods</a> ]
+
+  <h3>Table of Contents</h3>
+  <ol>
+    <li><a href="#Meeting"><code>Meeting</code> - </a></li>
+    <li><a href="#MeetingCreate"><code>MeetingCreate</code> - </a></li>
+    <li><a href="#MeetingVoteSummary"><code>MeetingVoteSummary</code> - </a></li>
+    <li><a href="#TimeSlot"><code>TimeSlot</code> - </a></li>
+    <li><a href="#TimeSlotCreate"><code>TimeSlotCreate</code> - </a></li>
+    <li><a href="#Vote"><code>Vote</code> - </a></li>
+    <li><a href="#VoteCreate"><code>VoteCreate</code> - </a></li>
+  </ol>
+
+  <div class="model">
+    <h3><a name="Meeting"><code>Meeting</code> - </a> <a class="up" href="#__Models">Up</a></h3>
+    <div class='model-description'>A meeting with available time slots</div>
+    <div class="field-items">
+      <div class="param">id </div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
+<div class="param">title </div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
+<div class="param">slots (optional)</div><div class="param-desc"><span class="param-type"><a href="#TimeSlot">array[TimeSlot]</a></span>  </div>
+    </div>  <!-- field-items -->
+  </div>
+  <div class="model">
+    <h3><a name="MeetingCreate"><code>MeetingCreate</code> - </a> <a class="up" href="#__Models">Up</a></h3>
+    <div class='model-description'>Data required to create a new meeting</div>
+    <div class="field-items">
+      <div class="param">title </div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
+    </div>  <!-- field-items -->
+  </div>
+  <div class="model">
+    <h3><a name="MeetingVoteSummary"><code>MeetingVoteSummary</code> - </a> <a class="up" href="#__Models">Up</a></h3>
+    <div class='model-description'>Summary of votes for each time slot in a meeting</div>
+    <div class="field-items">
+      <div class="param">slotId </div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
+<div class="param">true (optional)</div><div class="param-desc"><span class="param-type"><a href="#integer">Integer</a></span>  </div>
+<div class="param">false (optional)</div><div class="param-desc"><span class="param-type"><a href="#integer">Integer</a></span>  </div>
+<div class="param">maybe </div><div class="param-desc"><span class="param-type"><a href="#integer">Integer</a></span>  </div>
+    </div>  <!-- field-items -->
+  </div>
+  <div class="model">
+    <h3><a name="TimeSlot"><code>TimeSlot</code> - </a> <a class="up" href="#__Models">Up</a></h3>
+    <div class='model-description'>A time slot for a meeting</div>
+    <div class="field-items">
+      <div class="param">id </div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
+<div class="param">startTime </div><div class="param-desc"><span class="param-type"><a href="#DateTime">Date</a></span>  format: date-time</div>
+<div class="param">endTime </div><div class="param-desc"><span class="param-type"><a href="#DateTime">Date</a></span>  format: date-time</div>
+    </div>  <!-- field-items -->
+  </div>
+  <div class="model">
+    <h3><a name="TimeSlotCreate"><code>TimeSlotCreate</code> - </a> <a class="up" href="#__Models">Up</a></h3>
+    <div class='model-description'>Data required to create a new time slot</div>
+    <div class="field-items">
+      <div class="param">startTime </div><div class="param-desc"><span class="param-type"><a href="#DateTime">Date</a></span>  format: date-time</div>
+<div class="param">endTime </div><div class="param-desc"><span class="param-type"><a href="#DateTime">Date</a></span>  format: date-time</div>
+    </div>  <!-- field-items -->
+  </div>
+  <div class="model">
+    <h3><a name="Vote"><code>Vote</code> - </a> <a class="up" href="#__Models">Up</a></h3>
+    <div class='model-description'>A user's vote on a time slot</div>
+    <div class="field-items">
+      <div class="param">user </div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
+<div class="param">slotId </div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
+<div class="param">availability </div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
+        <div class="param-enum-header">Enum:</div>
+        <div class="param-enum">true</div><div class="param-enum">false</div><div class="param-enum">maybe</div>
+    </div>  <!-- field-items -->
+  </div>
+  <div class="model">
+    <h3><a name="VoteCreate"><code>VoteCreate</code> - </a> <a class="up" href="#__Models">Up</a></h3>
+    <div class='model-description'>Data required to submit a vote</div>
+    <div class="field-items">
+      <div class="param">user </div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
+<div class="param">slotId </div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
+<div class="param">availability </div><div class="param-desc"><span class="param-type"><a href="#string">String</a></span>  </div>
+        <div class="param-enum-header">Enum:</div>
+        <div class="param-enum">true</div><div class="param-enum">false</div><div class="param-enum">maybe</div>
+    </div>  <!-- field-items -->
+  </div>
+  </body>
+</html>

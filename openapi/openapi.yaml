@@ -1,0 +1,308 @@
+openapi: 3.0.3
+
+info:
+  title: Meeting Scheduler API
+  description: |
+    A simple REST API for a meeting scheduling application ,
+    allowing users to create meeting polls and vote on time slots.
+  version: "1.0.0"
+
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+
+paths:
+  /meetings:
+    get:
+      summary: List all meetings
+      description: Returns all existing meetings with their details and available time slots.
+      operationId: listMeetings
+      tags:
+        - Meetings
+      responses:
+        "200":
+          description: A list of meetings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Meeting"
+
+    post:
+      summary: Create a new meeting
+      operationId: createMeeting
+      tags:
+        - Meetings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MeetingCreate"
+            example:
+              title: "Team Sync-up"
+      responses:
+        "201":
+          description: Meeting created
+          headers:
+            Location:
+              description: URI of the created meeting
+              schema:
+                type: string
+                format: uri
+            Link:
+              description: HATEOAS links (self, slots, votes, summary)
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Meeting"
+              examples:
+                meetingWithLinks:
+                  value:
+                    id: "abc123"
+                    title: "Team Sync-up"
+                    slots: []
+                    _links:
+                      self:    { href: "http://localhost:8080/meetings/abc123" }
+                      slots:   { href: "http://localhost:8080/meetings/abc123/slots" }
+                      votes:   { href: "http://localhost:8080/meetings/abc123/votes" }
+                      summary: { href: "http://localhost:8080/meetings/abc123/summary" }
+
+  /meetings/{meetingId}/slots:
+    post:
+      summary: Add a time slot to a meeting
+      operationId: addTimeSlot
+      parameters:
+        - name: meetingId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TimeSlotCreate"
+            example:
+              startTime: "2025-01-10T10:00:00Z"
+              endTime: "2025-01-10T11:00:00Z"
+      responses:
+        "201":
+          description: Time slot added
+          headers:
+            Location:
+              description: URI of the created slot
+              schema:
+                type: string
+                format: uri
+            Link:
+              description: HATEOAS links (self, meeting)
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TimeSlot"
+                example:
+                  id: "slot1"
+                  startTime: "2025-01-10T10:00:00Z"
+                  endTime: "2025-01-10T11:00:00Z"
+
+    delete:
+      summary: Remove all time slots from a meeting
+      operationId: removeAllTimeSlots
+      parameters:
+        - name: meetingId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Time slots removed
+
+  /meetings/{meetingId}/votes:
+    post:
+      summary: Submit availability for a meeting's time slots
+      operationId: submitVote
+      tags:
+        - votes
+      parameters:
+        - name: meetingId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/components/schemas/VoteCreate"
+            example:
+              - user: "Alice"
+                slotId: "slot1"
+                availability: "true"
+      responses:
+        "201":
+          description: Votes submitted successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Vote"
+              example:
+                - user: "Alice"
+                  slotId: "slot1"
+                  availability: "true"
+
+  /meetings/{meetingId}/summary:
+    get:
+      summary: Get vote summary for a meeting
+      operationId: getMeetingVoteSummary
+      tags:
+        - votes
+      parameters:
+        - name: meetingId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Vote summary for the meeting
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MeetingVoteSummary"
+
+components:
+  schemas:
+    Meeting:
+      type: object
+      description: A meeting with available time slots
+      required:
+        - id
+        - title
+      properties:
+        id:
+          type: string
+          example: "abc123"
+        title:
+          type: string
+          example: "Project Discussion"
+        slots:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimeSlot"
+        _links:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              href:
+                type: string
+                format: uri
+
+    MeetingCreate:
+      type: object
+      description: Data required to create a new meeting
+      required:
+        - title
+      properties:
+        title:
+          type: string
+          example: "Project Discussion"
+
+    TimeSlot:
+      type: object
+      description: A time slot for a meeting
+      required:
+        - id
+        - startTime
+        - endTime
+      properties:
+        id:
+          type: string
+          example: "slot1"
+        startTime:
+          type: string
+          format: date-time
+          example: "2025-01-10T10:00:00Z"
+        endTime:
+          type: string
+          format: date-time
+          example: "2025-01-10T11:00:00Z"
+
+    TimeSlotCreate:
+      type: object
+      description: Data required to create a new time slot
+      required:
+        - startTime
+        - endTime
+      properties:
+        startTime:
+          type: string
+          format: date-time
+        endTime:
+          type: string
+          format: date-time
+
+    Vote:
+      type: object
+      description: A user's vote on a time slot
+      required:
+        - user
+        - slotId
+        - availability
+      properties:
+        user:
+          type: string
+          example: "Alice"
+        slotId:
+          type: string
+          example: "slot1"
+        availability:
+          type: string
+          enum: [true, false, maybe]
+          example: true
+
+    VoteCreate:
+      type: object
+      description: Data required to submit a vote
+      required:
+        - user
+        - slotId
+        - availability
+      properties:
+        user:
+          type: string
+        slotId:
+          type: string
+        availability:
+          type: string
+          enum: [true, false, maybe]
+
+    MeetingVoteSummary:
+      type: object
+      properties:
+        slotId:
+          type: string
+        yesVotes:
+          type: integer
+        noVotes:
+          type: integer
+        maybeVotes:
+          type: integer
+      required:
+        - slotId
+        - yesVotes
+        - noVotes
+        - maybeVotes
